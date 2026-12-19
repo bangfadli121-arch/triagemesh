@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriageMesh — Autonomous Incident Command for Lean Teams</title>
+<meta name="description" content="Six cooperating AI agents detect, classify, investigate, remediate and document production incidents — with a policy gate that keeps a human in control of risky actions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='5' r='4' fill='%2338bdf8'/%3E%3Ccircle cx='26' cy='13' r='4' fill='%23a78bfa'/%3E%3Ccircle cx='22' cy='25' r='4' fill='%2334d399'/%3E%3Ccircle cx='10' cy='25' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='6' cy='13' r='4' fill='%23f87171'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div>
+      <h1>TriageMesh</h1>
+      <p>Autonomous incident command for lean teams</p>
+    </div>
+  </div>
+  <div class="top-meta">
+    <span class="pill">6 agents</span>
+    <span class="pill">deterministic · replayable</span>
+    <span class="pill">human-gated actions</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>When production breaks at 3 a.m., six agents are already on it.</h2>
+    <p>Sentinel detects the anomaly, Classifier declares severity, Investigator ranks root causes from evidence,
+       Remediator drafts the safest fix first, Guardian holds risky actions for a human, and Scribe writes the
+       update and the postmortem. They coordinate through a shared blackboard and an append-only event log —
+       so every decision can be replayed and audited. Pick an incident and watch them work.</p>
+  </section>
+
+  <section class="controls" aria-label="Incident scenarios">
+    <div id="scenario-tabs" class="tabs" role="tablist"></div>
+    <button id="run-btn" class="run">Run incident response</button>
+  </section>
+
+  <section class="grid">
+    <div class="panel agents-panel">
+      <h3>Agent mesh</h3>
+      <div id="agents" class="agents"></div>
+      <div class="telemetry">
+        <div class="telemetry-head"><span id="telemetry-title">Telemetry</span><span id="severity-badge" class="sev">—</span></div>
+        <canvas id="chart" width="560" height="150" aria-label="Telemetry chart"></canvas>
+        <div id="signals" class="signals"></div>
+      </div>
+    </div>
+
+    <div class="panel feed-panel">
+      <h3>Coordination feed <span class="hint">blackboard + event log, live</span></h3>
+      <ol id="feed" class="feed"></ol>
+      <div id="plan-box" class="plan-box" hidden>
+        <h4>Action plan</h4>
+        <ol id="plan" class="plan"></ol>
+        <div class="plan-actions">
+          <button id="approve-btn" class="approve" hidden>Approve held actions (human)</button>
+          <button id="export-btn" class="export">Download postmortem (.md)</button>
+        </div>
+        <p id="approval-note" class="approval-note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel arch">
+    <h3>Architecture</h3>
+    <div class="arch-flow" aria-label="Architecture diagram">
+      <div class="node">Telemetry<br><small>metrics · logs · deploys</small></div><div class="arrow">→</div>
+      <div class="node accent">Sentinel<br><small>detect</small></div><div class="arrow">→</div>
+      <div class="node accent">Classifier<br><small>severity</small></div><div class="arrow">→</div>
+      <div class="node accent">Investigator<br><small>hypotheses</small></div><div class="arrow">→</div>
+      <div class="node accent">Remediator<br><small>runbook</small></div><div class="arrow">→</div>
+      <div class="node danger">Guardian<br><small>policy gate</small></div><div class="arrow">→</div>
+      <div class="node">Human<br><small>approves risk</small></div>
+    </div>
+    <div class="arch-notes">
+      <p><strong>Shared blackboard.</strong> Agents never call each other directly; they read and write facts and
+         decisions on one blackboard, which keeps the system inspectable and lets any agent be swapped or scaled independently.</p>
+      <p><strong>Evidence-weighted reasoning.</strong> Hypotheses are scored from signal weights and priors, not vibes —
+         the same input always produces the same ranking, and the feed shows exactly which evidence drove each score.</p>
+      <p><strong>Safety by construction.</strong> Guardian auto-clears low-risk reversible steps and holds anything
+         high-risk or irreversible for explicit human approval. Speed where it is safe, a human where it matters.</p>
+      <p><strong>Zero-key demo.</strong> This page runs the real orchestration engine in your browser — no API keys,
+         no backend, no mocked responses. The same engine is covered by the test suite in the repo.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built fresh during the Zyrelyx Global AI Hackathon window (December 2026). Original code; no third-party
+       libraries. Telemetry in the demo is simulated incident data, labelled as such.</p>
+  </footer>
+</main>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
